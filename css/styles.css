@@ -1,0 +1,67 @@
+:root {
+    --background: white;
+    --text: black;
+    --grey: #eeeeee;
+    --border: #aaaaaa;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px Arial, sans-serif; color: var(--text); background: var(--background); }
+[hidden] { display: none !important; }
+
+header, nav, main { padding: 15px; }
+header, nav { border-bottom: 1px solid var(--border); }
+header, nav, .actions, .brand, .section-title, .status-summary {
+    display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+header, .section-title { justify-content: space-between; }
+nav { background: #503878; }
+.school-logo { width: 190px; height: auto; max-width: 100%; }
+.brand strong { display: block; font-size: 24px; }
+small { display: block; }
+main { max-width: 1400px; margin: auto; }
+h1 { font-size: 26px; }
+h2 { font-size: 20px; }
+.panel { border-bottom: 1px solid var(--border); padding: 12px 0; margin-bottom: 15px; }
+.metrics, .form-grid, .filters, .settlement {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px;
+}
+.metric, .settlement div { border: 1px solid var(--border); padding: 12px; }
+.metric strong, .settlement strong { display: block; font-size: 21px; margin-top: 5px; }
+.status-summary span { padding: 6px; }
+.field { margin-bottom: 10px; min-width: 0; }
+label { display: block; margin-bottom: 5px; }
+input, select, button { font: inherit; color: var(--text); }
+input, select { width: 100%; background: var(--background); border: 1px solid var(--border); padding: 8px; }
+button { background: var(--grey); border: 1px solid var(--border); padding: 8px 12px; cursor: pointer; }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+.nav-button { background: #503878; color: white; border: 1px solid #d7c8e7; }
+.nav-button.active { background: white; color: #503878; font-weight: bold; }
+nav :focus-visible { outline-color: white; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; text-align: left; }
+th, td { padding: 10px; border: 1px solid var(--border); }
+body.compact th, body.compact td { padding: 5px; }
+th, tr.overdue { background: var(--grey); }
+tr.overdue { font-weight: bold; }
+td button { margin: 3px; font-size: 14px; }
+.status { font-weight: bold; }
+.error { display: block; font-size: 14px; font-weight: bold; }
+.invalid { border: 2px solid var(--text); }
+#message { border: 1px solid var(--border); background: var(--grey); padding: 10px; margin-bottom: 12px; }
+#message.failure { border: 2px solid var(--text); font-weight: bold; }
+.checkbox { display: flex; align-items: center; gap: 8px; }
+.checkbox input { width: auto; }
+.settlement { margin-bottom: 15px; }
+footer { border-top: 1px solid var(--border); padding: 10px 0; font-size: 14px; }
+.skip { position: absolute; left: -10000px; }
+.skip:focus { left: 10px; top: 10px; background: var(--background); }
+
+@media (max-width: 800px) {
+    .metrics, .form-grid, .filters, .settlement { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 480px) {
+    .school-logo { width: 135px; }
+    .metrics, .form-grid, .filters, .settlement { grid-template-columns: 1fr; }
+}
