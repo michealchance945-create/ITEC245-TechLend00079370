@@ -38,11 +38,7 @@ Live Server is recommended so the browser can save cookies properly.
 
 ## Testing
 
-The automated JavaScript tests can be run with:
-
-    node tests/rules.test.js
-
-All 30 automated tests passed.
+The application was tested to check its business rules, fee calculations, form validation and browser storage. Testing results and debugging evidence are included in the technical report.
 
 ## GitHub
 
