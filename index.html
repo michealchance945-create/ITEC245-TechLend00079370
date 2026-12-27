@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width,initial-scale=1">
+        <title>TechLend | Equipment Desk</title>
+        <link rel="stylesheet" href="css/styles.css">
+        <link rel="icon" href="data:,">
+    </head>
+    <body>
+        <a class="skip" href="#main">Skip to main content</a>
+        <header>
+            <div class="brand">
+                <img src="assets/images/costaatt-logo.webp" alt="COSTAATT" class="school-logo">
+                <div>
+                    <strong>TechLend</strong>
+                    <small>Campus Equipment Desk</small>
+                </div>
+            </div>
+        </header>
+        <div class="layout">
+            <nav aria-label="Main navigation">
+                <button class="nav-button" data-section="dashboard">Dashboard</button>
+                <button class="nav-button" data-section="equipment">Equipment</button>
+                <button class="nav-button" data-section="borrowers">Borrowers</button>
+                <button class="nav-button" data-section="loans">Loans</button>
+                <button class="nav-button" data-section="reports">Reports</button>
+            </nav>
+            <main id="main">
+                <div id="message" role="status" aria-live="polite" hidden>
+                </div>
+                <section id="dashboard">
+                    <div class="section-title">
+                        <div>
+                            <h1>Dashboard</h1>
+                            <p>Monitor equipment, loans and outstanding fees.</p>
+                        </div>
+                        <button data-go="loans">Issue a loan</button>
+                    </div>
+                    <div id="metrics" class="metrics">
+                    </div>
+                    <div class="panel">
+                        <h2>Equipment status</h2>
+                        <div id="statusSummary" class="status-summary">
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h2>Overdue loans</h2>
+                        <div class="table-wrap" tabindex="0" aria-label="overdueRows records">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Reference</th>
+                                        <th scope="col">Borrower</th>
+                                        <th scope="col">Asset</th>
+                                        <th scope="col">Due date</th>
+                                        <th scope="col">Days late</th>
+                                        <th scope="col">Late fee (TTD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="overdueRows">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="equipment" hidden>
+                    <div class="section-title">
+                        <div>
+                            <h1>Equipment</h1>
+                            <p>Register, find and service campus equipment.</p>
+                        </div>
+                    </div>
+                    <form id="equipmentForm" class="panel" novalidate>
+                        <h2>Add equipment</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="category">Category</label>
+                                <select id="category" aria-describedby="categoryError">
+                                    <option>Laptop</option>
+                                    <option>Camera</option>
+                                    <option>Projector</option>
+                                </select>
+                                <span class="error" id="categoryError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="assetTag">Asset tag</label>
+                                <input id="assetTag" type="text" aria-describedby="assetTagError" placeholder="LAP-0005">
+                                <span class="error" id="assetTagError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="modelName">Name / model</label>
+                                <input id="modelName" type="text" aria-describedby="modelNameError" >
+                                <span class="error" id="modelNameError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="replacementValue">Replacement value (TTD)</label>
+                                <input id="replacementValue" type="number" aria-describedby="replacementValueError" min="0.01" step="0.01">
+                                <span class="error" id="replacementValueError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="condition">Condition</label>
+                                <select id="condition" aria-describedby="conditionError">
+                                    <option>Good</option>
+                                    <option>Fair</option>
+                                    <option>Damaged</option>
+                                </select>
+                                <span class="error" id="conditionError">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit">Add item</button>
+                            <button type="reset" class="secondary">Clear</button>
+                        </div>
+                    </form>
+                    <div class="panel">
+                        <h2>Equipment inventory</h2>
+                        <div class="filters">
+                            <div class="field">
+                                <label for="equipmentSearch">Search equipment</label>
+                                <input id="equipmentSearch" type="text" aria-describedby="equipmentSearchError" placeholder="Tag or model">
+                                <span class="error" id="equipmentSearchError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="categoryFilter">Category</label>
+                                <select id="categoryFilter" aria-describedby="categoryFilterError">
+                                    <option>All</option>
+                                    <option>Laptop</option>
+                                    <option>Camera</option>
+                                    <option>Projector</option>
+                                </select>
+                                <span class="error" id="categoryFilterError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="statusFilter">Status</label>
+                                <select id="statusFilter" aria-describedby="statusFilterError">
+                                    <option>All</option>
+                                    <option>Available</option>
+                                    <option>On Loan</option>
+                                    <option>Under Maintenance</option>
+                                    <option>Service Due</option>
+                                    <option>Retired</option>
+                                </select>
+                                <span class="error" id="statusFilterError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="sortBy">Sort by</label>
+                                <select id="sortBy" aria-describedby="sortByError">
+                                    <option value="assetTag">Asset tag</option>
+                                    <option value="name">Name / model</option>
+                                    <option value="value">Replacement value</option>
+                                </select>
+                                <span class="error" id="sortByError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="sortDirection">Order</label>
+                                <select id="sortDirection" aria-describedby="sortDirectionError">
+                                    <option value="asc">Ascending</option>
+                                    <option value="desc">Descending</option>
+                                </select>
+                                <span class="error" id="sortDirectionError">
+                                </span>
+                            </div>
+                        </div>
+                        <p class="count" id="equipmentCount">
+                        </p>
+                        <div class="table-wrap" tabindex="0" aria-label="equipmentRows records">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Asset tag</th>
+                                        <th scope="col">Name / model</th>
+                                        <th scope="col">Category</th>
+                                        <th scope="col">Value (TTD)</th>
+                                        <th scope="col">Condition</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Loans</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="equipmentRows">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+                <section id="borrowers" hidden>
+                    <div class="section-title">
+                        <div>
+                            <h1>Borrowers</h1>
+                            <p>Manage borrower details and outstanding balances.</p>
+                        </div>
+                    </div>
+                    <form id="borrowerForm" class="panel" novalidate>
+                        <h2>Register borrower</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="borrowerType">Borrower type</label>
+                                <select id="borrowerType" aria-describedby="borrowerTypeError">
+                                    <option>Student</option>
+                                    <option>Staff</option>
+                                </select>
+                                <span class="error" id="borrowerTypeError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="borrowerId">Borrower ID</label>
+                                <input id="borrowerId" type="text" aria-describedby="borrowerIdError" placeholder="00088888">
+                                <span class="error" id="borrowerIdError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="borrowerName">Full name</label>
+                                <input id="borrowerName" type="text" aria-describedby="borrowerNameError" >
+                                <span class="error" id="borrowerNameError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="email">Email</label>
+                                <input id="email" type="email" aria-describedby="emailError" >
+                                <span class="error" id="emailError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="mobile">Mobile number</label>
+                                <input id="mobile" type="tel" aria-describedby="mobileError" placeholder="868-555-1234">
+                                <span class="error" id="mobileError">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit">Save borrower</button>
+                            <button type="reset" class="secondary">Clear</button>
+                        </div>
+                    </form>
+                    <div class="panel">
+                        <h2>Borrower directory</h2>
+                        <div class="field">
+                            <label for="borrowerSearch">Search borrowers</label>
+                            <input id="borrowerSearch" type="text" aria-describedby="borrowerSearchError" placeholder="Name, ID or email">
+                            <span class="error" id="borrowerSearchError">
+                            </span>
+                        </div>
+                        <p class="count" id="borrowerCount">
+                        </p>
+                        <div class="table-wrap" tabindex="0" aria-label="borrowerRows records">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Borrower ID</th>
+                                        <th scope="col">Name</th>
+                                        <th scope="col">Type</th>
+                                        <th scope="col">Email</th>
+                                        <th scope="col">Mobile</th>
+                                        <th scope="col">Balance (TTD)</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="borrowerRows">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <form id="paymentForm" class="panel" novalidate hidden>
+                        <h2>Record payment</h2>
+                        <p id="paymentName">
+                        </p>
+                        <div class="field">
+                            <label for="paymentAmount">Payment amount (TTD)</label>
+                            <input id="paymentAmount" type="number" aria-describedby="paymentAmountError" min="0.01" step="0.01">
+                            <span class="error" id="paymentAmountError">
+                            </span>
+                        </div>
+                        <div class="actions">
+                            <button type="submit">Record payment</button>
+                            <button type="button" class="secondary" id="cancelPayment">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+                <section id="loans" hidden>
+                    <div class="section-title">
+                        <div>
+                            <h1>Loans</h1>
+                            <p>Issue equipment and calculate settlements on return.</p>
+                        </div>
+                    </div>
+                    <form id="loanForm" class="panel" novalidate>
+                        <h2>Issue loan</h2>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="loanBorrower">Borrower</label>
+                                <select id="loanBorrower" aria-describedby="loanBorrowerError">
+                                </select>
+                                <span class="error" id="loanBorrowerError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="loanAsset">Equipment</label>
+                                <select id="loanAsset" aria-describedby="loanAssetError">
+                                </select>
+                                <span class="error" id="loanAssetError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="loanDate">Loan date</label>
+                                <input id="loanDate" type="date" aria-describedby="loanDateError" >
+                                <span class="error" id="loanDateError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="dueDate">Due date</label>
+                                <input id="dueDate" type="date" aria-describedby="dueDateError" >
+                                <span class="error" id="dueDateError">
+                                </span>
+                            </div>
+                        </div>
+                        <div class="actions">
+                            <button type="submit">Issue loan</button>
+                            <button type="reset" class="secondary">Clear</button>
+                        </div>
+                    </form>
+                    <div class="panel">
+                        <h2>Loan register</h2>
+                        <div class="table-wrap" tabindex="0" aria-label="loanRows records">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Reference</th>
+                                        <th scope="col">Borrower</th>
+                                        <th scope="col">Asset</th>
+                                        <th scope="col">Issued</th>
+                                        <th scope="col">Due</th>
+                                        <th scope="col">Deposit (TTD)</th>
+                                        <th scope="col">Status</th>
+                                        <th scope="col">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="loanRows">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <form id="returnForm" class="panel" novalidate hidden>
+                        <h2>Return equipment</h2>
+                        <p id="returnName">
+                        </p>
+                        <div class="form-grid">
+                            <div class="field">
+                                <label for="returnDate">Return date</label>
+                                <input id="returnDate" type="date" aria-describedby="returnDateError" >
+                                <span class="error" id="returnDateError">
+                                </span>
+                            </div>
+                            <div class="field">
+                                <label for="returnCondition">Return condition</label>
+                                <select id="returnCondition" aria-describedby="returnConditionError">
+                                    <option>Good</option>
+                                    <option>Fair</option>
+                                    <option>Damaged</option>
+                                </select>
+                                <span class="error" id="returnConditionError">
+                                </span>
+                            </div>
+                            <div class="field checkbox">
+                                <input id="confirmReturn" type="checkbox" aria-describedby="confirmReturnError">
+                                <label for="confirmReturn">Confirm equipment received</label>
+                                <span id="confirmReturnError" class="error">
+                                </span>
+                            </div>
+                        </div>
+                        <div id="settlement" class="settlement" aria-live="polite">
+                        </div>
+                        <div class="actions">
+                            <button type="submit">Complete return</button>
+                            <button type="button" class="secondary" id="cancelReturn">Cancel</button>
+                        </div>
+                    </form>
+                </section>
+                <section id="reports" hidden>
+                    <div class="section-title">
+                        <div>
+                            <h1>Reports</h1>
+                            <p>Review charges, payments and loan activity.</p>
+                        </div>
+                    </div>
+                    <div id="reportMetrics" class="metrics">
+                    </div>
+                    <div class="panel">
+                        <h2>Completed loans</h2>
+                        <div class="table-wrap" tabindex="0" aria-label="reportRows records">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Reference</th>
+                                        <th scope="col">Borrower</th>
+                                        <th scope="col">Asset</th>
+                                        <th scope="col">Usage (TTD)</th>
+                                        <th scope="col">Late (TTD)</th>
+                                        <th scope="col">Damage (TTD)</th>
+                                        <th scope="col">Deposit (TTD)</th>
+                                        <th scope="col">Settlement (TTD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="reportRows">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h2>Payments received</h2>
+                        <div class="table-wrap" tabindex="0" aria-label="paymentRows records">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Borrower ID</th>
+                                        <th scope="col">Date</th>
+                                        <th scope="col">Amount (TTD)</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="paymentRows">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                    <div class="panel">
+                        <h2>Settings</h2>
+                        <div class="actions">
+                            <button id="spacing" type="button">Use compact tables</button>
+                            <button id="reset" type="button">Reset sample data</button>
+                        </div>
+                    </div>
+                </section>
+                <footer>TechLend · ITEC 245 Final Integrated Project</footer>
+            </main>
+        </div>
+        <script src="js/config.js" defer>
+        </script>
+        <script src="js/models.js" defer>
+        </script>
+        <script src="js/storage.js" defer>
+        </script>
+        <script src="js/validation.js" defer>
+        </script>
+        <script src="js/ui.js" defer>
+        </script>
+        <script src="js/app.js" defer>
+        </script>
+    </body>
+</html>
