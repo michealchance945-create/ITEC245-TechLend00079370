@@ -44,8 +44,6 @@ The application was tested to check its business rules, fee calculations, form v
 
 Repository link: (https://github.com/michealchance945-create/ITEC245-TechLend00079370)
 
-The existing Git history is in docs/techlend-history.bundle. The commits were made during development 
-
 ## Known issues
 
 - Data is saved in one browser, not shared between computers.
