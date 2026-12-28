@@ -44,6 +44,8 @@ The application was tested to check its business rules, fee calculations, form v
 
 Repository link: (https://github.com/michealchance945-create/ITEC245-TechLend00079370)
 
+The existing Git history is in docs/techlend-history.bundle. The commits were made during development 
+
 ## Known issues
 
 - Data is saved in one browser, not shared between computers.
@@ -66,3 +68,4 @@ Repository link: (https://github.com/michealchance945-create/ITEC245-TechLend000
 - [Web Dev Simplified – Browser Storage](https://www.youtube.com/watch?v=GihQAC1I39Q) – localStorage, sessionStorage and cookies.
 - [Web Dev Simplified – Closures](https://www.youtube.com/watch?v=3a0I8ICR1Vg) – understanding the loan reference counter.
 - [Web Dev Simplified – Event Delegation](https://www.youtube.com/watch?v=cOoP8-NPLSo) – handling table buttons.
+- [W3Schools – JavaScript Tutorial](https://www.w3schools.com/js/) – Helped me understand JavaScript functions, arrays, classes and form validation.
